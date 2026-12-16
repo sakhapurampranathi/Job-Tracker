@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; }
+.auth-page { max-width: 360px; margin: 3rem auto; }
+.auth-page form { display: flex; flex-direction: column; gap: 0.75rem; }
+input, select, textarea, button { padding: 0.6rem; font-size: 1rem; }
+.error { color: #b00020; background: #fde7ea; padding: 0.5rem; border-radius: 4px; }
