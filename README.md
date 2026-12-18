@@ -131,7 +131,7 @@ points to the main database. Run with `cd server && npm test`.
   `package.json` had no test script. Code0's summary still said the suite ran
   cleanly, but the log showed "Missing script". I confirmed the cause and added
   the script myself.
-- **Outcome:** Working JWT authentication.
+- **Outcome:** Working JWT authentication.![Code0 auth plan](docs/screenshots/task1.png)
 
 ### Task 2: Application CRUD (planning)
 - **What Code0 did:** Produced a plan for the CRUD API: ownership checks on
@@ -144,6 +144,7 @@ points to the main database. Run with `cd server && npm test`.
   code and tested it with curl: 401 without a token, 201 on create, list,
   stats, update, delete, and 400 for an invalid ID.
 - **Outcome:** Working CRUD with per-user data isolation.
+![Code0 CRUD plan](docs/screenshots/task2.png)
 
 ### Task 3: ApplicationForm component
 - **What Code0 did:** Planned and built `ApplicationForm.jsx` (required fields,
@@ -157,6 +158,8 @@ points to the main database. Run with `cd server && npm test`.
   assistant. I tested it manually and fixed the issues I found.
 - **Outcome:** Working add and edit form.
 
+![Code0 form plan](docs/screenshots/task3.png)
+
 ### Task 4: Automated tests (Test Writer)
 - **What Code0 did:** Planned and wrote the Jest + Supertest suite (12 tests).
 - **What went wrong:** The first run failed (9 of 12). I found that the env
@@ -167,6 +170,8 @@ points to the main database. Run with `cd server && npm test`.
   separate Atlas test database with a safety check against the main database,
   and made test emails unique per test.
 - **Verified:** - **Verified:** 12 of 12 tests pass against the separate test database.
+
+![Code0 first test run](docs/screenshots/task4.png)
 
 
 ## Known Limitations
