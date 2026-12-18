@@ -109,7 +109,12 @@ Open http://localhost:5173
 **Manual UI testing:** register, login, logout, refresh keeps the session,
 wrong password shows an error, add, edit, delete, filter, search and stats.
 
-**Automated tests (Jest + Supertest):** [TODO: add results after Test Writer task]
+**Automated tests (Jest + Supertest):** 12 tests in `server/tests/api.test.js`
+covering health, auth (register, duplicate email, short password, missing
+fields, login, wrong password) and applications (token protection, create and
+list, validation, invalid id, per-user data isolation). They run against a
+separate Atlas database (`MONGO_URI_TEST`), and the suite refuses to run if it
+points to the main database. Run with `cd server && npm test`.
 
 ## AI Development Experience (Code0)
 
@@ -153,10 +158,17 @@ wrong password shows an error, add, edit, delete, filter, search and stats.
 - **Outcome:** Working add and edit form.
 
 ### Task 4: Automated tests (Test Writer)
-[TODO]
+- **What Code0 did:** Planned and wrote the Jest + Supertest suite (12 tests).
+- **What went wrong:** The first run failed (12 of 12). I found that the env
+  file path was wrong, the database connection hooks were described in a
+  comment but never written, and the test URI pointed to a local MongoDB that
+  does not exist on my machine.
+- **What I did:** Fixed the path, added the hooks, pointed the tests to a
+  separate Atlas test database with a safety check against the main database,
+  and made test emails unique per test.
+- **Verified:** 12 of 12 pass. I changed an expected status code on purpose to
+  confirm the tests can fail, then restored it.
 
-### Task 5: Security review (Security Reviewer)
-[TODO]
 
 ## Known Limitations
 - The JWT is stored in localStorage (XSS risk). A production app should use httpOnly cookies.
@@ -164,3 +176,4 @@ wrong password shows an error, add, edit, delete, filter, search and stats.
 - No pagination, password reset or email verification.
 - Dashboard stats show overall counts and do not change with the list filters.
 - Free OpenRouter model limits caused some Code0 builds to fail.
+-Tests share one Atlas test database, so they run one at a time (--runInBand).
