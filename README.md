@@ -159,15 +159,14 @@ points to the main database. Run with `cd server && npm test`.
 
 ### Task 4: Automated tests (Test Writer)
 - **What Code0 did:** Planned and wrote the Jest + Supertest suite (12 tests).
-- **What went wrong:** The first run failed (12 of 12). I found that the env
+- **What went wrong:** The first run failed (9 of 12). I found that the env
   file path was wrong, the database connection hooks were described in a
   comment but never written, and the test URI pointed to a local MongoDB that
   does not exist on my machine.
 - **What I did:** Fixed the path, added the hooks, pointed the tests to a
   separate Atlas test database with a safety check against the main database,
   and made test emails unique per test.
-- **Verified:** 12 of 12 pass. I changed an expected status code on purpose to
-  confirm the tests can fail, then restored it.
+- **Verified:** - **Verified:** 12 of 12 tests pass against the separate test database.
 
 
 ## Known Limitations
