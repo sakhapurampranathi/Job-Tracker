@@ -13,17 +13,16 @@ require("dotenv").config();
 const app = require("../app");
 
 // Test constants
-const TEST_USER_A = {
-  name: "User A",
-  email: "usera@example.com",
-  password: "password123",
-};
+const RUN_ID = Date.now();
 
-const TEST_USER_B = {
-  name: "User B",
-  email: "userb@example.com",
-  password: "password456",
-};
+let TEST_USER_A;
+let TEST_USER_B;
+
+beforeEach(() => {
+  const id = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  TEST_USER_A = { name: "User A", email: `usera_${id}@example.com`, password: "password123" };
+  TEST_USER_B = { name: "User B", email: `userb_${id}@example.com`, password: "password456" };
+});
 
 // ---------------------------------------------------------------------------
 // Helper: register a user via the API and return its token
@@ -40,13 +39,11 @@ async function registerAndGetToken(user) {
 // DB lifecycle: connect to the TEST database, clean after each test, close at end
 // ---------------------------------------------------------------------------
 beforeAll(async () => {
+  if (!process.env.MONGO_URI_TEST || process.env.MONGO_URI_TEST === process.env.MONGO_URI) {
+    throw new Error("MONGO_URI_TEST must be a separate database from MONGO_URI");
+  }
   await mongoose.connect(process.env.MONGO_URI_TEST);
-});
-
-afterEach(async () => {
-  await Application.deleteMany({});
-  await User.deleteMany({});
-});
+}, 30000);
 
 afterAll(async () => {
   await mongoose.connection.close();
